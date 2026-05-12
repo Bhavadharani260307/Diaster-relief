@@ -1,15 +1,27 @@
 const { Sequelize } = require('sequelize');
 
 const sequelize = new Sequelize(
-  process.env.DB_NAME,
-  process.env.DB_USER,
-  process.env.DB_PASSWORD,
+  'diaster_relief',
+  'diaster_relief_user',
+  '3LDFRzTcEU9KIcAhNMYtUxJPOLCgqczh',
   {
-    host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 5432,
+    host: 'dpg-d81lao83kofs73fehu00-a.oregon-postgres.render.com',
+    port: 5432,
     dialect: 'postgres',
+    protocol: 'postgres',
     logging: false,
-    pool: { max: 5, min: 0, acquire: 30000, idle: 10000 }
+    dialectOptions: {
+      ssl: {
+        require: true,
+        rejectUnauthorized: false
+      }
+    },
+    pool: {
+      max: 5,
+      min: 0,
+      acquire: 30000,
+      idle: 10000
+    }
   }
 );
 
@@ -17,6 +29,7 @@ const connectDB = async () => {
   try {
     await sequelize.authenticate();
     console.log('PostgreSQL connected');
+
     await sequelize.sync({ alter: true });
     console.log('All tables synced');
   } catch (err) {
